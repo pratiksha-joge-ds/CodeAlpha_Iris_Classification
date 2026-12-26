@@ -1,12 +1,13 @@
-
 import streamlit as st
 import joblib
 import numpy as np
 import pandas as pd
 from pathlib import Path
+from PIL import Image
 
 # Load trained model
 BASE_DIR = Path(__file__).resolve().parent.parent
+IMAGE_DIR = BASE_DIR / "images"
 model_path = BASE_DIR / "models" / "best_iris_model.pkl"
 model = joblib.load(model_path)
 
@@ -14,74 +15,139 @@ model = joblib.load(model_path)
 st.set_page_config(
     page_title="Iris Flower Classification",
     page_icon="🌸",
-    layout="centered"
+    layout="wide"
 )
+st.markdown("""
+<style>
+.stApp {
+    background: linear-gradient(135deg, #f3e8ff, #ede9fe, #faf5ff);
+}
+
+h1, h2, h3 {
+    color: #5b21b6;
+}
+
+.stButton > button {
+    background: linear-gradient(90deg, #7c3aed, #a855f7) !important;
+    color: white !important;
+    border-radius: 14px !important;
+    border: none !important;
+    font-size: 18px !important;
+    font-weight: bold !important;
+    padding: 12px 25px !important;
+    width: 100%;
+    transition: 0.3s;
+}
+
+.stButton > button:hover {
+    background: linear-gradient(90deg, #6d28d9, #9333ea) !important;
+    transform: scale(1.02);
+}
+
+.stButton > button:hover {
+    background: #6d28d9;
+    color: white;
+}
+
+[data-testid="stMetric"] {
+    background: white;
+    padding: 18px;
+    border-radius: 15px;
+    border: 1px solid #ddd6fe;
+}
+</style>
+""", unsafe_allow_html=True)
 
 # App title
-st.title("🌸 Iris Flower Classification")
-
 st.markdown("""
-### Machine Learning Prediction System
-
-Predict Iris flower species using a trained Support Vector Machine (SVM) model.
-""")
+<div style="text-align:center; padding:25px 10px;">
+    <h1 style="font-size:42px; color:#5b21b6;">
+        🌸 Iris Flower Classification
+    </h1>
+    <p style="font-size:18px; color:#6b21a8;">
+        An Intelligent Machine Learning Prediction Dashboard
+    </p>
+    <p style="color:#7e22ce;">
+        Discover the beauty of Iris flowers through Data Science.
+    </p>
+</div>
+""", unsafe_allow_html=True)
 
 # Sidebar
-st.sidebar.title("About Project")
+st.sidebar.markdown("""
+<div style="text-align:center; padding:15px;">
+    <h2 style="color:#7c3aed;">🌺 Iris Project</h2>
+    <p style="color:#6b21a8;">Machine Learning Dashboard</p>
+</div>
+""", unsafe_allow_html=True)
 
+st.sidebar.markdown("---")
+
+st.sidebar.markdown("### 🧠 Model Details")
+st.sidebar.write("**Algorithm:** SVM")
+st.sidebar.write("**Dataset:** Iris Flower Dataset")
+st.sidebar.write("**Total Samples:** 150")
+st.sidebar.write("**Species:** 3")
+
+st.sidebar.markdown("---")
+
+st.sidebar.markdown("### 📏 Input Features")
 st.sidebar.write("""
-**Project:** Iris Flower Classification
-
-**Algorithm:** Support Vector Machine (SVM)
-
-**Dataset:** Iris Flower Dataset
-
-**Features:**
 - Sepal Length
 - Sepal Width
 - Petal Length
 - Petal Width
 """)
 
-st.sidebar.success("Model Accuracy: 96.67%")
+st.sidebar.success("Test Accuracy: 96.67%")
 
 st.divider()
 
 # User inputs
-st.subheader("Enter Flower Measurements")
-
+st.markdown("""
+<div style="background:#ffffff; padding:20px; border-radius:15px;
+border:1px solid #ddd6fe; margin-bottom:15px;">
+    <h2 style="color:#6d28d9;">📏 Flower Measurements</h2>
+    <p style="color:#7e22ce;">
+        Enter the four flower measurements in centimeters.
+    </p>
+</div>
+""", unsafe_allow_html=True)
 st.caption("Enter realistic flower measurements in centimeters.")
 
-sepal_length = st.number_input(
-    "Sepal Length (cm)",
-    min_value=0.0,
-    max_value=10.0,
-    value=5.1
-)
+col1, col2 = st.columns(2)
 
-sepal_width = st.number_input(
-    "Sepal Width (cm)",
-    min_value=0.0,
-    max_value=6.0,
-    value=3.5
-)
+with col1:
+    sepal_length = st.number_input(
+        "🌿 Sepal Length (cm)",
+        min_value=0.0,
+        max_value=10.0,
+        value=5.1
+    )
 
-petal_length = st.number_input(
-    "Petal Length (cm)",
-    min_value=0.0,
-    max_value=8.0,
-    value=1.4
-)
+    petal_length = st.number_input(
+        "🌸 Petal Length (cm)",
+        min_value=0.0,
+        max_value=8.0,
+        value=1.4
+    )
 
-petal_width = st.number_input(
-    "Petal Width (cm)",
-    min_value=0.0,
-    max_value=4.0,
-    value=0.2
-)
+with col2:
+    sepal_width = st.number_input(
+        "🍃 Sepal Width (cm)",
+        min_value=0.0,
+        max_value=6.0,
+        value=3.5
+    )
 
+    petal_width = st.number_input(
+        "🌺 Petal Width (cm)",
+        min_value=0.0,
+        max_value=4.0,
+        value=0.2
+    )
 # Prediction
-if st.button("Predict Iris Species", key="predict_button"):
+if st.button("Predict Iris Species", key="iris_prediction_main"):
 
     input_data = np.array([[
         sepal_length,
@@ -92,7 +158,6 @@ if st.button("Predict Iris Species", key="predict_button"):
 
     prediction = model.predict(input_data)
     probabilities = model.predict_proba(input_data)
-
     confidence = np.max(probabilities) * 100
 
     species_info = {
@@ -107,10 +172,22 @@ if st.button("Predict Iris Species", key="predict_button"):
     col1, col2 = st.columns(2)
 
     with col1:
-        st.metric("Predicted Species", prediction[0])
+        st.markdown(f"""
+        <div style="background:white; padding:25px; border-radius:15px;
+        border:1px solid #c4b5fd; text-align:center;">
+            <h3 style="color:#7c3aed;">🌺 Predicted Species</h3>
+            <h2 style="color:#4c1d95;">{prediction[0]}</h2>
+        </div>
+        """, unsafe_allow_html=True)
 
     with col2:
-        st.metric("Confidence Score", f"{confidence:.2f}%")
+        st.markdown(f"""
+        <div style="background:white; padding:25px; border-radius:15px;
+        border:1px solid #c4b5fd; text-align:center;">
+            <h3 style="color:#7c3aed;">🎯 Confidence Score</h3>
+            <h2 style="color:#4c1d95;">{confidence:.2f}%</h2>
+        </div>
+        """, unsafe_allow_html=True)
 
     st.success("Prediction completed successfully!")
 
@@ -129,4 +206,76 @@ if st.button("Predict Iris Species", key="predict_button"):
         probability_df,
         x="Species",
         y="Probability (%)"
+    )
+    # Iris Flower Gallery
+    st.divider()
+    st.header("🌸 Explore Iris Flower Species")
+
+    col1, col2, col3 = st.columns(3)
+    with col1:
+        img = Image.open(IMAGE_DIR / "iris_setosa.jpg.jfif")
+        img = img.resize((300, 220))
+        st.image(img, caption="Iris Setosa", width=250)
+        st.markdown("**🌿 Iris Setosa**")
+        st.write("Small petals and distinctive flower structure.")
+
+    with col2:
+        img = Image.open(IMAGE_DIR / "iris_versicolor.jpg.jfif")
+        img = img.resize((300, 220))
+        st.image(img, caption="Iris Versicolor", width=250)
+        st.markdown("**🌿 Iris Versicolor**")
+        st.write("Medium-sized petals with moderate dimensions.")
+
+    with col3:
+        img = Image.open(IMAGE_DIR / "iris_virginica.jpg.jfif")
+        img = img.resize((300, 220))
+        st.image(img, caption="Iris Virginica", width=250)
+        st.markdown("**🌿 Iris Virginica**")
+        st.write("Larger petals and sepals compared to other species.")
+
+  # Dataset Insights
+    st.divider()
+    st.header("📊 Dataset Insights")
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        st.metric("Total Flowers", "150")
+
+    with col2:
+        st.metric("Total Species", "3")
+
+    with col3:
+        st.metric("Input Features", "4")
+
+        # Model Performance
+    st.divider()
+    st.header("🤖 Model Performance")
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        st.metric("Best Algorithm", "SVM")
+
+    with col2:
+        st.metric("Test Accuracy", "96.67%")
+
+    with col3:
+        st.metric("CV Accuracy", "96.67%")
+
+    st.info("Most Important Feature: Petal Width")
+    # GitHub Repository
+    st.divider()
+    st.header("💻 Project Source Code")
+
+    st.markdown("""
+    Explore the complete Iris Flower Classification project,
+    including dataset analysis, machine learning models,
+    visualizations and application code.
+    """)
+
+    st.link_button(
+        "🌐 View Project on GitHub",
+        "https://github.com/pratiksha-joge-ds/CodeAlpha_Iris_Classification",
+        use_container_width=True
     )
