@@ -1,48 +1,127 @@
 # 🌸 Advanced Iris Flower Classification
 
-## 📌 Project Overview
-This project uses Machine Learning to classify Iris flowers into three species based on their physical measurements.
+An End-to-End Machine Learning Project with an Interactive Streamlit Dashboard.
 
-The model predicts the flower species using four input features:
-- Sepal Length
-- Sepal Width
-- Petal Length
-- Petal Width
+## 📌 Project Overview
+
+This project focuses on classifying Iris flowers into three different species using Machine Learning techniques.
+
+The system predicts the flower species based on four numerical measurements: Sepal Length, Sepal Width, Petal Length, and Petal Width.
+
+It includes Exploratory Data Analysis (EDA), data preprocessing, model training, hyperparameter tuning, model evaluation, and an interactive Streamlit web application.
 
 ## 🎯 Project Objectives
-- Explore and analyze the Iris dataset.
-- Perform data cleaning and preprocessing.
-- Visualize feature distributions and relationships.
-- Train and compare multiple Machine Learning algorithms.
-- Optimize the SVM model using GridSearchCV.
-- Build an interactive prediction application using Streamlit.
 
-## 📊 Dataset
-- Total Records: 150
-- Total Features: 4
-- Target Classes: 3
-- Missing Values: 0
+- Analyze and understand the Iris flower dataset.
+- Perform data cleaning and preprocessing.
+- Explore patterns using data visualization.
+- Train and compare multiple Machine Learning algorithms.
+- Optimize SVM using GridSearchCV.
+- Evaluate models using accuracy and cross-validation.
+- Identify important features using permutation importance.
+- Develop an interactive prediction dashboard using Streamlit.
+
+## 📊 Dataset Description
+
+The project uses the Iris Flower Dataset.
+
+| Dataset Information | Details |
+|---|---|
+| Total Records | 150 |
+| Input Features | 4 |
+| Target Classes | 3 |
+| Missing Values | 0 |
+| Samples per Species | 50 |
+
+### Input Features
+- Sepal Length (cm)
+- Sepal Width (cm)
+- Petal Length (cm)
+- Petal Width (cm)
+
+### Target Classes
+- Iris-setosa
+- Iris-versicolor
+- Iris-virginica
+
+## 🔍 Exploratory Data Analysis
+
+The following analysis was performed:
+
+- Dataset overview and statistical summary.
+- Missing value and duplicate detection.
+- Species distribution analysis.
+- Feature distribution histograms.
+- Boxplots and outlier detection.
+- Correlation heatmap.
+- Pairplot visualization.
+- Feature comparison across species.
 
 ## 🤖 Machine Learning Algorithms
+
+Five Machine Learning algorithms were trained and evaluated:
+
 1. Logistic Regression
 2. K-Nearest Neighbors (KNN)
 3. Decision Tree
 4. Random Forest
 5. Support Vector Machine (SVM)
 
+### Model Optimization
+
+- Used StandardScaler for feature scaling.
+- Applied Stratified Train-Test Split.
+- Performed 5-Fold Stratified Cross-Validation.
+- Used GridSearchCV for SVM hyperparameter tuning.
+- Applied permutation importance for feature analysis.
+- Saved the final model with its preprocessing pipeline using Joblib.
+
 ## 🏆 Model Performance
 
 | Model | Test Accuracy |
 |---|---:|
-| SVM | 96.67% |
+| SVM | **96.67%** |
 | Logistic Regression | 93.33% |
 | KNN | 93.33% |
 | Decision Tree | 93.33% |
 | Random Forest | 90.00% |
 
-**Selected Model:** Support Vector Machine (SVM)
+**Selected Model:** Original Support Vector Machine (SVM)
+
+**Test Accuracy:** 96.67%
+
+**5-Fold Cross-Validation Mean Accuracy:** 96.67%
+
+## 📈 Feature Importance
+
+Permutation Importance identified the following important features:
+
+1. Petal Width – Most Important
+2. Petal Length – Second Most Important
+3. Sepal Width
+4. Sepal Length
+
+## 🌐 Streamlit Application Features
+
+The interactive dashboard includes:
+
+- Attractive purple-lavender user interface.
+- Four manual flower measurement inputs.
+- Real-time Iris species prediction.
+- Prediction confidence score.
+- Species probability visualization.
+- Three Iris flower images.
+- Species descriptions and information.
+- Dataset insights dashboard.
+- Model performance metrics.
+- GitHub repository integration.
+
+## 🖥️ Application Preview
+
+The application provides an interactive interface for entering flower measurements and viewing prediction results, species information, and model insights.
 
 ## 🚀 Technologies Used
+
 - Python
 - Pandas
 - NumPy
@@ -52,57 +131,86 @@ The model predicts the flower species using four input features:
 - Streamlit
 - Joblib
 - Jupyter Notebook
+- Git and GitHub
 
 ## 💻 How to Run the Project
 
-### 1. Clone the repository
+### 1. Clone the Repository
+
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/pratiksha-joge-ds/CodeAlpha_Iris_Classification.git
 ```
 
-### 2. Open the project folder
+### 2. Navigate to the Project Folder
+
 ```bash
 cd CodeAlpha_Iris_Classification
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Run the Streamlit application
+### 4. Run the Streamlit Application
+
 ```bash
 python -m streamlit run app/app.py
 ```
 
+The application will open in your web browser.
+
 ## 📁 Project Structure
+
 ```text
 CodeAlpha_Iris_Classification/
-├── dataset/
-├── notebooks/
-├── models/
-├── visualizations/
-├── src/
+│
 ├── app/
-│   └── app.py
+│   ├── app.py
+│   └── app_backup.py
+│
+├── dataset/
+│   └── iris.csv
+│
+├── images/
+│   ├── iris_setosa.jpg.jfif
+│   ├── iris_versicolor.jpg.jfif
+│   └── iris_virginica.jpg.jfif
+│
+├── models/
+│   └── best_iris_model.pkl
+│
+├── notebooks/
+│   └── iris_classification.ipynb
+│
+├── visualizations/
+│
 ├── requirements.txt
 ├── README.md
 └── .gitignore
 ```
 
-## 🌐 Application Features
-- Interactive flower measurement inputs.
-- Real-time species prediction.
-- Prediction confidence score.
-- Species information.
-- Prediction probability chart.
+## 💡 Key Findings
 
-## 📈 Key Findings
-- Petal Width is the most important feature according to permutation importance.
-- Petal Length is the second most important feature.
+- The Iris dataset contains three balanced flower species.
+- Petal measurements provide strong information for species classification.
 - SVM achieved the highest test accuracy among the evaluated models.
+- Feature scaling improved the machine learning workflow.
+- The final model combines preprocessing and classification in one pipeline.
 
 ## 👩‍💻 Author
+
 **Pratiksha Joge**
 
-B.Sc. Data Science Student 
+B.Sc. Data Science Student
+
+GitHub: [pratiksha-joge-ds](https://github.com/pratiksha-joge-ds)
+
+## ⭐ Acknowledgement
+
+This project was developed as part of the CodeAlpha Data Science Internship.
+
+---
+
+*If you find this project interesting, feel free to explore the repository and give it a star!*
