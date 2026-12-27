@@ -250,7 +250,7 @@ with col3:
 st.divider()
 st.header("🤖 Model Performance")
 
-iris_df = pd.read_csv(BASE_DIR / "dataset" / "iris.csv")
+iris_df = pd.read_csv(BASE_DIR / "dataset" / "Iris.csv")
 
 X = iris_df.drop(columns=["Id", "Species"])
 y = iris_df["Species"]
