@@ -2,6 +2,10 @@
 
 An End-to-End Machine Learning Project with an Interactive Streamlit Dashboard.
 
+# 🌐 Live Demo
+
+🚀 Launch Iris Flower Classification App
+
 ## 📌 Project Overview
 
 This project focuses on classifying Iris flowers into three different species using Machine Learning techniques.
@@ -118,7 +122,17 @@ The interactive dashboard includes:
 
 ## 🖥️ Application Preview
 
-The application provides an interactive interface for entering flower measurements and viewing prediction results, species information, and model insights.
+### 1. Flower Measurements & Prediction
+![Dashboard Top](images/dashboard_top.png)
+
+### 2. Species Probability Analysis
+![Probability Analysis](images/dashboard_probability.png)
+
+### 3. Iris Flower Gallery
+![Flower Gallery](images/dashboard_gallery.png)
+
+### 4. Dataset Insights & Model Performance
+![Model Performance](images/dashboard_performance.png)
 
 ## 🚀 Technologies Used
 
