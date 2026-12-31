@@ -2,9 +2,13 @@
 
 An End-to-End Machine Learning Project with an Interactive Streamlit Dashboard.
 
-# 🌐 Live Demo
 
-🚀 Launch Iris Flower Classification App
+## 🚀 Live Demo
+
+Try the interactive Iris Flower Classification dashboard:
+
+👉 [Click Here to Open Live Dashboard](https://codealphairisclassification-4ubfqneujxroxzpsdbh8qw.streamlit.app/)
+
 
 ## 📌 Project Overview
 
@@ -120,7 +124,8 @@ The interactive dashboard includes:
 - Model performance metrics.
 - GitHub repository integration.
 
-## 🖥️ Application Preview
+
+## 📸 Dashboard Screenshots
 
 ### 1. Flower Measurements & Prediction
 ![Dashboard Top](images/dashboard_top.png)
@@ -133,6 +138,10 @@ The interactive dashboard includes:
 
 ### 4. Dataset Insights & Model Performance
 ![Model Performance](images/dashboard_performance.png)
+
+### 5. About the Project
+![About Section](images/dashboard_about.png)
+
 
 ## 🚀 Technologies Used
 
